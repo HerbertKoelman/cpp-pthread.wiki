@@ -50,14 +50,11 @@ This sample synchronized queue uses mutexes and condition_variable objects.
 ```
 template<typename T> class sync_queue {
 public:
-
-   void put (const T& item, int wait_time);
-
+  void put (const T& item, int wait_time);
   void get ( T& item, int wait_time );
 
   sync_queue( int ms = 10 );
   virtual ~sync_queue();
-
 private:
   pthread::mutex              mtx;
   pthread::condition_variable _not_full_cv;
@@ -65,7 +62,6 @@ private:
 
   std::list<T>            items ;
   atomic<int>             _max_size ;
-
 };
 
 // template implementation ------------------------------------------------
