@@ -33,7 +33,7 @@ pthread::mutex mtx;
 
 // beginning of a critical section, get mutex
 {
-  pthread::lock_guard lck(mtx); // lock mutex
+  pthread::lock_guard<pthread::mutex> lck(mtx); // lock mutex
 
   // do something critical
   ...
@@ -113,7 +113,6 @@ public:
 };
 
 void main(){
-
   pthread::thread t1; // thread starts running immediatly
   pthread::thread t2;
   
