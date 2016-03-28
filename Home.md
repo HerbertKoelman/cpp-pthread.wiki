@@ -99,11 +99,11 @@ template<typename T> sync_queue<T>::~sync_queue(){
 
 ### using pthread::thread
 
-to use pthread threads it is need to extend the class `pthread::thread` like in this sample code:
+to use pthread threads implement `pthread::runnable` interface :
 ```
-class a_thread: public pthread::thread {
+class a_thread: public pthread::runnable {
 public:
-  void run(){
+  void run() noexcept override{
     try {
    
     } catch ... ){
@@ -114,11 +114,8 @@ public:
 
 void main(){
 
-  a_thread t1;
-  a_thread t2;
-  
-  t1.start();
-  t2.start();
+  pthread::thread t1; // thread starts running immediatly
+  pthread::thread t2;
   
   t1.join();
   t2.join();
